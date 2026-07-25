@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>প্রিমিয়াম ফায়ারবেস অ্যাডমিন প্যানেল</title>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --success: #10b981;
+            --success-dark: #059669;
+            --danger: #ef4444;
+            --danger-dark: #dc2626;
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-color: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            background: var(--bg-color);
+            color: var(--text-color);
+            padding: 30px;
+            box-sizing: border-box;
+            min-height: 100vh;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* হেডার বা ব্যাক বাটন এরিয়া */
+        .page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            background: var(--card-bg);
+            padding: 20px 30px;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+        }
+
+        h2 {
+            margin: 0;
+            color: var(--text-color);
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .back-btn {
+            background: linear-gradient(135deg, #475569 0%, #334155 100%);
+            padding: 10px 20px;
+            border-radius: 10px;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            display: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        /* টাব কন্টেন্ট অ্যানিমেশন */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* প্রিমিয়াম হোম পেজ গ্রিড কার্ড ডিজাইন উইথ গ্লোইং ইফেক্ট */
+        .home-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            max-width: 900px;
+            margin: 40px auto;
+        }
+
+        @media (max-width: 768px) {
+            .home-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .home-card {
+            background: var(--card-bg);
+            padding: 35px 30px;
+            border-radius: 20px;
+            text-align: center;
+            cursor: pointer;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+        }
+
+        .home-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px -10px rgba(99, 102, 241, 0.3);
+        }
+
+        .icon-box {
+            font-size: 40px;
+            margin-bottom: 15px;
+            display: inline-block;
+            padding: 15px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .home-card h3 {
+            margin: 10px 0 8px 0;
+            color: var(--text-color);
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .home-card p {
+            margin: 0;
+            color: var(--text-muted);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            max-width: 600px;
+            margin: 0 auto 25px auto;
+            border: 1px solid var(--border-color);
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 8px;
+            display: block;
+            color: var(--text-muted);
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 14px 18px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            font-size: 14px;
+            box-sizing: border-box;
+            background: #0f172a;
+            color: var(--text-color);
+            transition: all 0.3s;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: #1e293b;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2);
+        }
+
+        /* বাটন ডিজাইন */
+        .btn-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 100%;
+        }
+
+        button.action-btn {
+            padding: 14px 20px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+            width: 100%;
+        }
+
+        button.action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.6);
+        }
+
+        button.reject, button.delete {
+            background: linear-gradient(135deg, var(--danger) 0%, var(--danger-dark) 100%) !important;
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4) !important;
+        }
+
+        button.approve {
+            background: linear-gradient(135deg, var(--success) 0%, var(--success-dark) 100%) !important;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4) !important;
+        }
+
+        /* টেবিল ডিজাইন */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            margin-top: 10px;
+            border: 1px solid var(--border-color);
+        }
+
+        th, td {
+            padding: 18px 20px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 14px;
+            color: var(--text-color);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        th {
+            background: #111827;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        a {
+            color: #818cf8;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+
+        img.preview-img {
+            width: 75px;
+            height: 75px;
+            object-fit: cover;
+            border-radius: 10px;
+            cursor: pointer;
+            border: 1px solid var(--border-color);
+        }
+
+        .user-info-cell {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-info-cell img {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- হেডার এবং ব্যাক বাটন -->
+    <div class="page-header">
+        <h2 id="pageTitle">অ্যাডমিন ড্যাশবোর্ড (হোম)</h2>
+        <button id="backBtn" class="back-btn" onclick="goHome()">← হোম পেজে ফিরে যান</button>
+    </div>
+
+    <!-- ১. হোম পেজ -->
+    <div id="homeTab" class="tab-content active">
+        <div style="text-align: center; margin-bottom: 10px;">
+            <p style="color: var(--text-muted); font-size: 16px;">আপনার কাজের অপশনগুলোর একটি নির্বাচন করুন:</p>
+        </div>
+        <div class="home-grid">
+            <div class="home-card" onclick="switchTab('addTaskTab', 'নতুন টাস্ক তৈরি করুন')">
+                <div class="icon-box">➕</div>
+                <h3>টাস্ক অ্যাড</h3>
+                <p>নতুন টাস্ক তৈরি ও পাবলিশ করুন</p>
+            </div>
+            <div class="home-card" onclick="switchTab('taskHistoryTab', 'টাস্ক হিস্ট্রি')">
+                <div class="icon-box">📜</div>
+                <h3>টাস্ক হিস্ট্রি</h3>
+                <p>সক্রিয় টাস্কগুলো দেখুন ও ডিলিট করুন</p>
+            </div>
+            <div class="home-card" onclick="switchTab('taskReqTab', 'টাস্ক সাবমিশন রিকোয়েস্ট')">
+                <div class="icon-box">✅</div>
+                <h3>টাস্ক রিকোয়েস্ট</h3>
+                <p>ইউজারদের কাজের প্রমাণ ও স্ক্রিনশট যাচাই করুন</p>
+            </div>
+            <div class="home-card" onclick="switchTab('withdrawReqTab', 'উইথড্র রিকোয়েস্ট')">
+                <div class="icon-box">💸</div>
+                <h3>উইথড্র রিকোয়েস্ট</h3>
+                <p>টাকা উত্তোলনের রিকোয়েস্ট এপ্রুভ বা রিজেক্ট করুন</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ২. টাস্ক অ্যাড পেজ -->
+    <div id="addTaskTab" class="tab-content">
+        <div class="card">
+            <form id="taskForm">
+                <label>টাস্কের নাম</label>
+                <input type="text" id="taskTitle" placeholder="যেমন: ইউটিউব ভিডিও লাইক দিন" required>
+                
+                <label>টাস্কের রিওয়ার্ড (টাকা)</label>
+                <input type="number" id="taskReward" placeholder="যেমন: ১০" required>
+                
+                <label>টাস্কের বিবরণ</label>
+                <textarea id="taskDesc" rows="3" placeholder="কাজের নিয়মাবলী লিখুন..." required></textarea>
+                
+                <label>টাস্কের লিংক</label>
+                <input type="url" id="taskLink" placeholder="https://example.com" required>
+                
+                <div class="btn-container">
+                    <button type="submit" class="action-btn">টাস্ক পাবলিশ করুন</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ৩. টাস্ক হিস্ট্রি পেজ -->
+    <div id="taskHistoryTab" class="tab-content">
+        <table>
+            <thead>
+                <tr>
+                    <th>টাস্কের নাম</th>
+                    <th>রিওয়ার্ড</th>
+                    <th>লিংক</th>
+                    <th>অ্যাকশন</th>
+                </tr>
+            </thead>
+            <tbody id="taskHistoryBody"></tbody>
+        </table>
+    </div>
+
+    <!-- ৪. টাস্ক রিকোয়েস্ট পেজ -->
+    <div id="taskReqTab" class="tab-content">
+        <table>
+            <thead>
+                <tr>
+                    <th>ইউজার</th>
+                    <th>টাস্ক নাম ও ডিটেইলস</th>
+                    <th>প্রমাণ</th>
+                    <th>স্ক্রিনশট</th>
+                    <th>অ্যাকশন</th>
+                </tr>
+            </thead>
+            <tbody id="taskReqBody"></tbody>
+        </table>
+    </div>
+
+    <!-- ৫. উইথড্র রিকোয়েস্ট পেজ -->
+    <div id="withdrawReqTab" class="tab-content">
+        <table>
+            <thead>
+                <tr>
+                    <th>ইউজার</th>
+                    <th>মেথড</th>
+                    <th>অ্যামাউন্ট</th>
+                    <th>নাম্বার</th>
+                    <th>অ্যাকশন</th>
+                </tr>
+            </thead>
+            <tbody id="withdrawReqBody"></tbody>
+        </table>
+    </div>
+
+    <!-- ফায়ারবেস লজিক -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getFirestore, collection, addDoc, doc, updateDoc, deleteDoc, onSnapshot, increment } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "YOUR_API_KEY",
+            authDomain: "YOUR_AUTH_DOMAIN",
+            projectId: "YOUR_PROJECT_ID",
+            storageBucket: "YOUR_STORAGE_BUCKET",
+            messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        window.switchTab = function(tabId, titleText) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            document.getElementById('pageTitle').innerText = titleText;
+            document.getElementById('backBtn').style.display = 'inline-block';
+        }
+
+        window.goHome = function() {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.getElementById('homeTab').classList.add('active');
+            document.getElementById('pageTitle').innerText = 'অ্যাডমিন ড্যাশবোর্ড (হোম)';
+            document.getElementById('backBtn').style.display = 'none';
+        }
+
+        document.getElementById("taskForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const title = document.getElementById("taskTitle").value;
+            const reward = document.getElementById("taskReward").value;
+            const description = document.getElementById("taskDesc").value;
+            const link = document.getElementById("taskLink").value;
+
+            try {
+                await addDoc(collection(db, "tasks"), {
+                    title,
+                    reward: Number(reward),
+                    description,
+                    link,
+                    createdAt: new Date()
+                });
+                alert("টাস্ক সফলভাবে তৈরি হয়েছে!");
+                document.getElementById("taskForm").reset();
+            } catch (error) {
+                console.error("ত্রুটি: ", error);
+            }
+        });
+
+        onSnapshot(collection(db, "tasks"), (snapshot) => {
+            const tbody = document.getElementById("taskHistoryBody");
+            tbody.innerHTML = "";
+            snapshot.forEach((docSnap) => {
+                const task = docSnap.data();
+                tbody.innerHTML += `<tr>
+                    <td>${task.title}</td>
+                    <td>৳${task.reward}</td>
+                    <td><a href="${task.link}" target="_blank">ভিজিট লিংক</a></td>
+                    <td><button class="action-btn delete" onclick="deleteTask('${docSnap.id}')">ডিলিট</button></td>
+                </tr>`;
+            });
+        });
+
+        window.deleteTask = async (id) => {
+            if(confirm("টাস্কটি ডিলিট করতে চান?")) {
+                await deleteDoc(doc(db, "tasks", id));
+            }
+        };
+
+        onSnapshot(collection(db, "task_requests"), (snapshot) => {
+            const tbody = document.getElementById("taskReqBody");
+            tbody.innerHTML = "";
+            snapshot.forEach((docSnap) => {
+                const req = docSnap.data();
+                tbody.innerHTML += `<tr>
+                    <td>
+                        <div class="user-info-cell">
+                            <img src="${req.userPhoto || 'https://via.placeholder.com/40'}" alt="User">
+                            <span>${req.userName || 'ইউজার'}</span>
+                        </div>
+                    </td>
+                    <td><b>${req.taskTitle}</b><br>${req.userText || ''}</td>
+                    <td><a href="${req.proofLink || '#'}" target="_blank">প্রুফ লিংক</a></td>
+                    <td><a href="${req.screenshotUrl}" target="_blank"><img src="${req.screenshotUrl}" class="preview-img"></a></td>
+                    <td>
+                        <div class="btn-container">
+                            <button class="action-btn approve" onclick="handleTaskReq('${docSnap.id}', '${req.userId}', ${req.reward}, 'approved')">কনফার্ম</button>
+                            <button class="action-btn reject" onclick="handleTaskReq('${docSnap.id}', '${req.userId}', 0, 'rejected')">রিজেক্ট</button>
+                        </div>
+                    </td>
+                </tr>`;
+            });
+        });
+
+        window.handleTaskReq = async (reqId, userId, reward, status) => {
+            try {
+                if(status === 'approved') {
+                    const userRef = doc(db, "users", userId);
+                    await updateDoc(userRef, { balance: increment(reward) });
+                    alert(`টাস্ক কনফার্ম করা হয়েছে এবং ৳${reward} প্রদান করা হয়েছে!`);
+                } else {
+                    alert("টাস্ক রিজেক্ট করা হয়েছে।");
+                }
+                await deleteDoc(doc(db, "task_requests", reqId));
+            } catch (err) {
+                console.error(err);
+            }
+        };
+
+        onSnapshot(collection(db, "withdraw_requests"), (snapshot) => {
+            const tbody = document.getElementById("withdrawReqBody");
+            tbody.innerHTML = "";
+            snapshot.forEach((docSnap) => {
+                const wReq = docSnap.data();
+                tbody.innerHTML += `<tr>
+                    <td>
+                        <div class="user-info-cell">
+                            <img src="${wReq.userPhoto || 'https://via.placeholder.com/40'}" alt="User">
+                            <span>${wReq.userName || 'ইউজার'}</span>
+                        </div>
+                    </td>
+                    <td>${wReq.methodName}</td>
+                    <td>৳${wReq.amount}</td>
+                    <td>${wReq.accountNumber}</td>
+                    <td>
+                        <div class="btn-container">
+                            <button class="action-btn approve" onclick="handleWithdraw('${docSnap.id}', 'approved')">এপ্রুভ</button>
+                            <button class="action-btn reject" onclick="handleWithdraw('${docSnap.id}', 'rejected')">রিজেক্ট</button>
+                        </div>
+                    </td>
+                </tr>`;
+            });
+        });
+
+        window.handleWithdraw = async (reqId, status) => {
+            if(status === 'approved') {
+                alert("উইথড্র এপ্রুভ করা হয়েছে!");
+            } else {
+                alert("উইথড্র রিজেক্ট করা হয়েছে।");
+            }
+            await deleteDoc(doc(db, "withdraw_requests", reqId));
+        };
+    </script>
+</body>
+</html>
