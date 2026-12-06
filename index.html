@@ -2,541 +2,905 @@
 <html lang="bn">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>প্রিমিয়াম ফায়ারবেস অ্যাডমিন প্যানেল</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RS Admin Panel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
     <style>
         :root {
-            --primary: #6366f1;
-            --primary-dark: #4f46e5;
-            --success: #10b981;
-            --success-dark: #059669;
-            --danger: #ef4444;
-            --danger-dark: #dc2626;
-            --bg-color: #0f172a;
-            --card-bg: #1e293b;
-            --text-color: #f8fafc;
-            --text-muted: #94a3b8;
-            --border-color: #334155;
+            --bg-page: #f4f6fc;
+            --bg-white: #ffffff;
+            --text-dark: #0f172a;
+            --text-gray: #64748b;
+            --primary: #4f46e5;
+            --violet: #7c3aed;
+            --accent: #ec4899;
+            --cyan: #06b6d4;
+            --border-light: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Hind Siliguri', sans-serif;
+            -webkit-tap-highlight-color: transparent;
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            margin: 0;
-            background: var(--bg-color);
-            color: var(--text-color);
-            padding: 30px;
-            box-sizing: border-box;
+            background-color: var(--bg-page);
+            color: var(--text-dark);
             min-height: 100vh;
-            max-width: 1200px;
-            margin-left: auto;
-            margin-right: auto;
+            overflow-x: hidden;
         }
 
-        .page-header {
+        .ambient-bg {
+            position: fixed;
+            inset: -20%;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(79, 70, 229, 0.13), transparent 38%),
+                radial-gradient(circle at 80% 25%, rgba(236, 72, 153, 0.12), transparent 38%),
+                radial-gradient(circle at 50% 80%, rgba(6, 182, 212, 0.12), transparent 42%);
+            animation: auroraDrift 12s ease-in-out infinite alternate;
+            pointer-events: none;
+        }
+
+        @keyframes auroraDrift {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(2.5%, -2.5%) scale(1.05); }
+            100% { transform: translate(-2.5%, 2.5%) scale(1); }
+        }
+
+        @keyframes gradShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* ========== টপ বার ========== */
+        .top-bar {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(79, 70, 229, 0.1);
+            box-shadow: 0 2px 12px rgba(79, 70, 229, 0.04);
+        }
+
+        .top-bar-inner {
+            max-width: 520px;
+            margin: 0 auto;
+            height: 50px;
+            padding: 0 14px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 30px;
-            background: var(--card-bg);
-            padding: 20px 30px;
-            border-radius: 16px;
-            border: 1px solid var(--border-color);
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
         }
 
-        h2 {
-            margin: 0;
-            color: var(--text-color);
-            font-size: 24px;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-        }
-
-        .back-btn {
-            background: linear-gradient(135deg, #475569 0%, #334155 100%);
-            padding: 10px 20px;
-            border-radius: 10px;
-            color: white;
-            border: none;
-            cursor: pointer;
-            font-weight: 600;
-            display: none;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-        }
-
-        .back-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
-        }
-
-        .tab-content {
-            display: none;
-            animation: fadeIn 0.3s ease-in-out;
-        }
-
-        .tab-content.active {
-            display: block;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        .home-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 25px;
-            max-width: 900px;
-            margin: 40px auto;
-        }
-
-        @media (max-width: 768px) {
-            .home-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .home-card {
-            background: var(--card-bg);
-            padding: 35px 30px;
-            border-radius: 20px;
-            text-align: center;
-            cursor: pointer;
-            border: 1px solid var(--border-color);
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
-        }
-
-        .home-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--primary);
-            box-shadow: 0 20px 40px -10px rgba(99, 102, 241, 0.3);
-        }
-
-        .icon-box {
-            font-size: 40px;
-            margin-bottom: 15px;
-            display: inline-block;
-            padding: 15px;
-            border-radius: 14px;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        .home-card h3 {
-            margin: 10px 0 8px 0;
-            color: var(--text-color);
-            font-size: 20px;
-            font-weight: 600;
-        }
-
-        .home-card p {
-            margin: 0;
-            color: var(--text-muted);
-            font-size: 14px;
-            line-height: 1.5;
-        }
-
-        .card {
-            background: var(--card-bg);
-            padding: 35px;
-            border-radius: 18px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
-            max-width: 600px;
-            margin: 0 auto 25px auto;
-            border: 1px solid var(--border-color);
-        }
-
-        label {
-            font-weight: 600;
-            font-size: 14px;
-            margin-bottom: 8px;
-            display: block;
-            color: var(--text-muted);
-        }
-
-        input, textarea {
-            width: 100%;
-            padding: 14px 18px;
-            margin-bottom: 20px;
-            border: 1px solid var(--border-color);
-            border-radius: 10px;
-            font-size: 14px;
-            box-sizing: border-box;
-            background: #0f172a;
-            color: var(--text-color);
-            transition: all 0.3s;
-        }
-
-        input:focus, textarea:focus {
-            outline: none;
-            border-color: var(--primary);
-            background: #1e293b;
-            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2);
-        }
-
-        .btn-container {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            width: 100%;
-        }
-
-        button.action-btn {
-            padding: 14px 20px;
-            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-            color: white;
-            border: none;
-            cursor: pointer;
-            border-radius: 10px;
-            font-weight: 600;
-            font-size: 14px;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
-            width: 100%;
-        }
-
-        button.action-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.6);
-        }
-
-        button.reject, button.delete {
-            background: linear-gradient(135deg, var(--danger) 0%, var(--danger-dark) 100%) !important;
-            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4) !important;
-        }
-
-        button.approve {
-            background: linear-gradient(135deg, var(--success) 0%, var(--success-dark) 100%) !important;
-            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4) !important;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: separate;
-            border-spacing: 0;
-            background: var(--card-bg);
-            border-radius: 16px;
-            overflow: hidden;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
-            margin-top: 10px;
-            border: 1px solid var(--border-color);
-        }
-
-        th, td {
-            padding: 18px 20px;
-            text-align: left;
-            border-bottom: 1px solid var(--border-color);
-            font-size: 14px;
-            color: var(--text-color);
-        }
-
-        tr:last-child td {
-            border-bottom: none;
-        }
-
-        th {
-            background: #111827;
-            font-weight: 600;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            font-size: 12px;
-            letter-spacing: 0.5px;
-        }
-
-        a {
-            color: #818cf8;
-            text-decoration: none;
-        }
-        a:hover {
-            text-decoration: underline;
-        }
-
-        img.preview-img {
-            width: 75px;
-            height: 75px;
-            object-fit: cover;
-            border-radius: 10px;
-            cursor: pointer;
-            border: 1px solid var(--border-color);
-        }
-
-        .user-info-cell {
+        .brand-left {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 8px;
         }
 
-        .user-info-cell img {
-            width: 42px;
-            height: 42px;
-            border-radius: 50%;
+        .brand-logo {
+            width: 27px;
+            height: 27px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--primary), var(--violet), var(--accent));
+            background-size: 200% 200%;
+            animation: gradShift 4s ease infinite;
+            color: #fff;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 11px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35);
+        }
+
+        .brand-name {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 15px;
+            font-weight: 800;
+            background: linear-gradient(90deg, #0f172a, #4f46e5, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .refresh-btn {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--primary);
+            background: #eef2ff;
+            border: 1px solid rgba(79, 70, 229, 0.2);
+            padding: 4px 10px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .refresh-btn:active { transform: scale(0.92); }
+
+        /* ========== কন্টেইনার ========== */
+        .container {
+            max-width: 520px;
+            margin: 0 auto;
+            padding: 12px 14px 40px;
+        }
+
+        /* ডাটাবেস স্ট্যাটাস বার */
+        .db-status-bar {
+            font-size: 11.5px;
+            font-weight: 600;
+            padding: 8px 12px;
+            border-radius: 11px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .db-checking {
+            background: #eff6ff;
+            color: #1d4ed8;
+            border: 1px solid #bfdbfe;
+        }
+        .db-online {
+            background: #ecfdf5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+        }
+        .db-warn {
+            background: #fef2f2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+
+        /* ৩টি আলাদা পোস্ট ট্যাব */
+        .admin-tabs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            margin-bottom: 13px;
+            background: #e2e8f0;
+            padding: 4px;
+            border-radius: 12px;
+        }
+
+        .admin-tab-btn {
+            border: none;
+            background: transparent;
+            padding: 8px 4px;
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #475569;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .admin-tab-btn.active {
+            background: #ffffff;
+            color: var(--primary);
+            box-shadow: 0 3px 8px rgba(79, 70, 229, 0.14);
+        }
+
+        /* পোস্ট ফর্ম কার্ড */
+        .admin-card-wrap {
+            padding: 1.5px;
+            border-radius: 17px;
+            background: linear-gradient(135deg, rgba(79, 70, 229, 0.35), rgba(236, 72, 153, 0.35), rgba(6, 182, 212, 0.35));
+            background-size: 250% 250%;
+            animation: gradShift 5s ease infinite;
+            margin-bottom: 18px;
+            box-shadow: 0 8px 24px rgba(79, 70, 229, 0.08);
+        }
+
+        .admin-card {
+            background: #ffffff;
+            border-radius: 15.5px;
+            padding: 14px;
+        }
+
+        .edit-banner {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            background: #fef3c7;
+            color: #92400e;
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 7px 10px;
+            border-radius: 9px;
+            margin-bottom: 10px;
+        }
+        .edit-cancel-btn {
+            background: #fff;
+            border: 1px solid #fcd34d;
+            color: #92400e;
+            font-size: 10.5px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .form-group { margin-bottom: 10px; }
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 4px;
+        }
+        .form-control {
+            width: 100%;
+            padding: 9px 11px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 13px;
+            outline: none;
+            background: #f8fafc;
+            transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+        }
+        .form-control:focus {
+            border-color: var(--primary);
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+        textarea.form-control {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        /* ছবির লাইভ প্রিভিউ */
+        .img-preview-box {
+            display: none;
+            margin-top: 7px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--border-light);
+            background: #f8fafc;
+            max-height: 140px;
+            text-align: center;
+        }
+        .img-preview-box img {
+            max-width: 100%;
+            max-height: 140px;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .form-row-2 {
+            display: grid;
+            grid-template-columns: 1fr 110px;
+            gap: 8px;
+        }
+
+        .submit-post-btn {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 11px;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed, #ec4899);
+            background-size: 200% auto;
+            animation: gradShift 4s ease infinite;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 4px;
+            box-shadow: 0 6px 18px rgba(79, 70, 229, 0.32);
+            transition: transform 0.2s;
+        }
+        .submit-post-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+        .submit-post-btn:active { transform: scale(0.98); }
+
+        /* ========== পোস্টকৃত তালিকা ========== */
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .section-head h2 {
+            font-size: 14px;
+            font-weight: 700;
+            color: #1e293b;
+        }
+        .section-head span {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--primary);
+            background: #eef2ff;
+            padding: 2px 9px;
+            border-radius: 12px;
+        }
+
+        .list-filter-row {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 10px;
+            overflow-x: auto;
+        }
+        .list-filter-btn {
+            border: 1px solid var(--border-light);
+            background: #fff;
+            color: var(--text-gray);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 11px;
+            border-radius: 16px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .list-filter-btn.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: transparent;
+        }
+
+        .manage-list { display: flex; flex-direction: column; gap: 8px; }
+
+        .manage-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #fff;
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 9px 10px;
+            gap: 10px;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+        }
+
+        .manage-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .manage-info img {
+            width: 44px;
+            height: 44px;
+            border-radius: 9px;
             object-fit: cover;
-            border: 2px solid var(--primary);
+            flex-shrink: 0;
+            background: #f1f5f9;
+        }
+
+        .manage-name {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-dark);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .manage-cat {
+            font-size: 10.5px;
+            color: var(--text-gray);
+        }
+
+        .manage-actions {
+            display: flex;
+            gap: 5px;
+            flex-shrink: 0;
+        }
+
+        .edit-btn {
+            background: #eef2ff;
+            color: var(--primary);
+            border: none;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 5px 9px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .del-btn {
+            background: #fee2e2;
+            color: #dc2626;
+            border: none;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 5px 9px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        /* রিপল ও টোস্ট */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.42);
+            transform: scale(0);
+            animation: rippleAnim 0.55s linear;
+            pointer-events: none;
+        }
+        @keyframes rippleAnim {
+            to { transform: scale(3.5); opacity: 0; }
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 22px;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background: #0f172a;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 9px 18px;
+            border-radius: 25px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+            z-index: 300;
+            opacity: 0;
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            pointer-events: none;
+            white-space: nowrap;
+        }
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 26px;
+            font-size: 11px;
+            color: #94a3b8;
         }
     </style>
 </head>
 <body>
 
-    <div class="page-header">
-        <h2 id="pageTitle">অ্যাডমিন ড্যাশবোর্ড (হোম)</h2>
-        <button id="backBtn" class="back-btn" onclick="goHome()">← হোম পেজে ফিরে যান</button>
-    </div>
+    <div class="ambient-bg"></div>
 
-    <!-- ১. হোম পেজ -->
-    <div id="homeTab" class="tab-content active">
-        <div style="text-align: center; margin-bottom: 10px;">
-            <p style="color: var(--text-muted); font-size: 16px;">আপনার কাজের অপশনগুলোর একটি নির্বাচন করুন:</p>
+    <!-- টপ বার -->
+    <header class="top-bar">
+        <div class="top-bar-inner">
+            <div class="brand-left">
+                <div class="brand-logo">RS</div>
+                <span class="brand-name">RS Admin Panel</span>
+            </div>
+            <button class="refresh-btn" onclick="syncFromFirebase(true)">🔄 রিফ্রেশ</button>
         </div>
-        <div class="home-grid">
-            <div class="home-card" onclick="switchTab('addTaskTab', 'নতুন টাস্ক তৈরি করুন')">
-                <div class="icon-box">➕</div>
-                <h3>টাস্ক অ্যাড</h3>
-                <p>নতুন টাস্ক তৈরি ও পাবলিশ করুন</p>
-            </div>
-            <div class="home-card" onclick="switchTab('taskHistoryTab', 'টাস্ক হিস্ট্রি')">
-                <div class="icon-box">📜</div>
-                <h3>টাস্ক হিস্ট্রি</h3>
-                <p>সক্রিয় টাস্কগুলো দেখুন ও ডিলিট করুন</p>
-            </div>
-            <div class="home-card" onclick="switchTab('taskReqTab', 'টাস্ক সাবমিশন রিকোয়েস্ট')">
-                <div class="icon-box">✅</div>
-                <h3>টাস্ক রিকোয়েস্ট</h3>
-                <p>ইউজারদের কাজের প্রমাণ ও স্ক্রিনশট যাচাই করুন</p>
-            </div>
-            <div class="home-card" onclick="switchTab('withdrawReqTab', 'উইথড্র রিকোয়েস্ট')">
-                <div class="icon-box">💸</div>
-                <h3>উইথড্র রিকোয়েস্ট</h3>
-                <p>টাকা উত্তোলনের রিকোয়েস্ট এপ্রুভ বা রিজেক্ট করুন</p>
-            </div>
-        </div>
-    </div>
+    </header>
 
-    <!-- ২. টাস্ক অ্যাড পেজ -->
-    <div id="addTaskTab" class="tab-content">
-        <div class="card">
-            <form id="taskForm">
-                <label>টাস্কের নাম</label>
-                <input type="text" id="taskTitle" placeholder="যেমন: ইউটিউব ভিডিও লাইক দিন" required>
-                
-                <label>টাস্কের রিওয়ার্ড (টাকা)</label>
-                <input type="number" id="taskReward" placeholder="যেমন: ১০" required>
-                
-                <label>টাস্কের বিবরণ</label>
-                <textarea id="taskDesc" rows="3" placeholder="কাজের নিয়মাবলী লিখুন..." required></textarea>
-                
-                <label>টাস্কের লিংক</label>
-                <input type="url" id="taskLink" placeholder="https://example.com" required>
-                
-                <div class="btn-container">
-                    <button type="submit" class="action-btn">টাস্ক পাবলিশ করুন</button>
+    <div class="container">
+        <!-- Firebase স্ট্যাটাস -->
+        <div class="db-status-bar db-checking" id="db-status-bar">
+            <span>⏳ Firebase কানেক্ট হচ্ছে...</span>
+        </div>
+
+        <!-- ৩টি আলাদা পোস্টের ট্যাব -->
+        <div class="admin-tabs">
+            <button class="admin-tab-btn active" id="tab-VIP" onclick="switchAdminTab('VIP')">VIP প্যানেল</button>
+            <button class="admin-tab-btn" id="tab-FREE" onclick="switchAdminTab('FREE')">ফ্রি প্যানেল</button>
+            <button class="admin-tab-btn" id="tab-UPDATE" onclick="switchAdminTab('UPDATE')">নতুন আপডেট</button>
+        </div>
+
+        <!-- পোস্ট ফর্ম -->
+        <div class="admin-card-wrap">
+            <div class="admin-card">
+                <div class="edit-banner" id="edit-banner">
+                    <span>✏️ পোস্ট এডিট করা হচ্ছে</span>
+                    <button type="button" class="edit-cancel-btn" onclick="cancelEdit()">বাতিল</button>
                 </div>
-            </form>
+
+                <form id="admin-post-form" onsubmit="submitPost(event)">
+                    <div class="form-group">
+                        <label>ছবির লিংক (URL)</label>
+                        <input type="url" id="post-img" class="form-control" placeholder="https://..." oninput="previewImage()" required>
+                        <div class="img-preview-box" id="img-preview-box">
+                            <img id="img-preview" src="" alt="Preview">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label id="label-name">VIP প্যানেলের নাম</label>
+                        <input type="text" id="post-name" class="form-control" placeholder="যেমন: RS Viper VIP" required>
+                    </div>
+
+                    <!-- প্রাইস ও রেটিং (প্রাইস শুধু VIP-তে) -->
+                    <div class="form-row-2" id="price-rating-row">
+                        <div class="form-group" id="price-group">
+                            <label>প্রাইস / দাম</label>
+                            <input type="text" id="post-price" class="form-control" placeholder="যেমন: ৳২৫০ বা $5" required>
+                        </div>
+                        <div class="form-group" id="rating-group">
+                            <label>রেটিং</label>
+                            <input type="text" id="post-rating" class="form-control" value="5.0" placeholder="5.0">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label id="label-desc">ডিসক্রিপশন / বিবরণ</label>
+                        <textarea id="post-desc" class="form-control" placeholder="প্যানেল সম্পর্কে বিস্তারিত লিখুন..." required></textarea>
+                    </div>
+
+                    <div class="form-group" id="download-group">
+                        <label>ডাউনলোড লিংক</label>
+                        <input type="url" id="post-dl" class="form-control" placeholder="https://..." required>
+                    </div>
+
+                    <div class="form-group" id="video-group">
+                        <label>সেটআপ ভিডিও লিংক (ঐচ্ছিক)</label>
+                        <input type="url" id="post-video" class="form-control" placeholder="YouTube / Drive ভিডিও লিংক (যদি থাকে)...">
+                    </div>
+
+                    <button type="submit" id="submit-btn" class="submit-post-btn" onclick="addRipple(event)">🚀 পোস্ট পাবলিশ করুন</button>
+                </form>
+            </div>
         </div>
+
+        <!-- পোস্টকৃত তালিকা -->
+        <div class="section-head">
+            <h2>পোস্টকৃত তালিকা</h2>
+            <span id="admin-total-count">০টি</span>
+        </div>
+
+        <div class="list-filter-row">
+            <button class="list-filter-btn active" onclick="filterManageList('all', this)">সব</button>
+            <button class="list-filter-btn" onclick="filterManageList('VIP', this)">VIP</button>
+            <button class="list-filter-btn" onclick="filterManageList('FREE', this)">ফ্রি</button>
+            <button class="list-filter-btn" onclick="filterManageList('UPDATE', this)">আপডেট</button>
+        </div>
+
+        <div class="manage-list" id="admin-manage-list"></div>
+
+        <footer>
+            RS Panel Store • Admin Controller
+        </footer>
     </div>
 
-    <!-- ৩. টাস্ক হিস্ট্রি পেজ -->
-    <div id="taskHistoryTab" class="tab-content">
-        <table>
-            <thead>
-                <tr>
-                    <th>টাস্কের নাম</th>
-                    <th>রিওয়ার্ড</th>
-                    <th>লিংক</th>
-                    <th>অ্যাকশন</th>
-                </tr>
-            </thead>
-            <tbody id="taskHistoryBody"></tbody>
-        </table>
-    </div>
+    <div class="toast" id="toast">মেসেজ</div>
 
-    <!-- ৪. টাস্ক রিকোয়েস্ট পেজ -->
-    <div id="taskReqTab" class="tab-content">
-        <table>
-            <thead>
-                <tr>
-                    <th>ইউজার</th>
-                    <th>টাস্ক নাম ও ডিটেইলস</th>
-                    <th>প্রমাণ</th>
-                    <th>স্ক্রিনশট</th>
-                    <th>অ্যাকশন</th>
-                </tr>
-            </thead>
-            <tbody id="taskReqBody"></tbody>
-        </table>
-    </div>
+    <script>
+        /* মূল ইউজার অ্যাপের সাথে একই Firebase ডাটাবেস লিংক */
+        const FIREBASE_DB_URL = "https://rs-panel-vip-default-rtdb.firebaseio.com";
 
-    <!-- ৫. উইথড্র রিকোয়েস্ট পেজ -->
-    <div id="withdrawReqTab" class="tab-content">
-        <table>
-            <thead>
-                <tr>
-                    <th>ইউজার</th>
-                    <th>মেথড</th>
-                    <th>অ্যামাউন্ট</th>
-                    <th>নাম্বার</th>
-                    <th>অ্যাকশন</th>
-                </tr>
-            </thead>
-            <tbody id="withdrawReqBody"></tbody>
-        </table>
-    </div>
+        let postsData = [];
+        let currentAdminTab = "VIP";
+        let manageFilter = "all";
+        let editingFbKey = null;
+        let editingPostId = null;
 
-    <!-- ফায়ারবেস লজিক ও সার্ভিস একাউন্ট কনফিগারেশন -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getFirestore, collection, addDoc, doc, updateDoc, deleteDoc, onSnapshot, increment } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        const FALLBACK_IMG = "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 170'%3E%3Crect width='200' height='170' fill='%23eef2ff'/%3E%3Ctext x='100' y='92' font-family='sans-serif' font-size='15' font-weight='bold' fill='%234f46e5' text-anchor='middle'%3ERS PANEL%3C/text%3E%3C/svg%3E";
 
-        // আপনার প্রোভাইড করা প্রজেক্ট আইডি (rx-in-d17e5) অনুযায়ী কনফিগারেশন সেট করা হলো
-        const firebaseConfig = {
-            apiKey: "AIzaSyD-ConfigPlaceholder-RxInD17e5", 
-            authDomain: "rx-in-d17e5.firebaseapp.com",
-            projectId: "rx-in-d17e5",
-            storageBucket: "rx-in-d17e5.appspot.com",
-            messagingSenderId: "116311715758867260546",
-            appId: "1:116311715758:web:rxind17e5placeholder"
-        };
+        const dbStatusBar = document.getElementById("db-status-bar");
+        const toastEl = document.getElementById("toast");
 
-        const app = initializeApp(firebaseConfig);
-        const db = getFirestore(app);
-
-        window.switchTab = function(tabId, titleText) {
-            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
-            document.getElementById(tabId).classList.add('active');
-            document.getElementById('pageTitle').innerText = titleText;
-            document.getElementById('backBtn').style.display = 'inline-block';
+        function esc(str) {
+            if (!str) return "";
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
         }
 
-        window.goHome = function() {
-            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
-            document.getElementById('homeTab').classList.add('active');
-            document.getElementById('pageTitle').innerText = 'অ্যাডমিন ড্যাশবোর্ড (হোম)';
-            document.getElementById('backBtn').style.display = 'none';
-        }
-
-        // নতুন টাস্ক যোগ করা (মেইন অ্যাপে অটো-আপডেট হবে)
-        document.getElementById("taskForm").addEventListener("submit", async (e) => {
-            e.preventDefault();
-            const title = document.getElementById("taskTitle").value;
-            const reward = document.getElementById("taskReward").value;
-            const description = document.getElementById("taskDesc").value;
-            const link = document.getElementById("taskLink").value;
+        /* ================= Firebase থেকে সব পোস্ট লোড ================= */
+        async function syncFromFirebase(showMsg = false) {
+            dbStatusBar.className = "db-status-bar db-checking";
+            dbStatusBar.innerHTML = `<span>⏳ Firebase থেকে ডাটা লোড হচ্ছে...</span>`;
 
             try {
-                await addDoc(collection(db, "tasks"), {
-                    title,
-                    reward: Number(reward),
-                    description,
-                    link,
-                    createdAt: new Date()
-                });
-                alert("টাস্ক সফলভাবে তৈরি হয়েছে এবং মেইন অ্যাপে লাইভ করা হয়েছে!");
-                document.getElementById("taskForm").reset();
-            } catch (error) {
-                console.error("ত্রুটি: ", error);
-            }
-        });
-
-        // টাস্ক হিস্ট্রি রিয়েল-টাইম লোড
-        onSnapshot(collection(db, "tasks"), (snapshot) => {
-            const tbody = document.getElementById("taskHistoryBody");
-            tbody.innerHTML = "";
-            snapshot.forEach((docSnap) => {
-                const task = docSnap.data();
-                tbody.innerHTML += `<tr>
-                    <td>${task.title}</td>
-                    <td>৳${task.reward}</td>
-                    <td><a href="${task.link}" target="_blank">ভিজিট লিংক</a></td>
-                    <td><button class="action-btn delete" onclick="deleteTask('${docSnap.id}')">ডিলিট</button></td>
-                </tr>`;
-            });
-        });
-
-        window.deleteTask = async (id) => {
-            if(confirm("টাস্কটি ডিলিট করতে চান?")) {
-                await deleteDoc(doc(db, "tasks", id));
-            }
-        };
-
-        // টাস্ক রিকোয়েস্ট রিয়েল-টাইম লোড
-        onSnapshot(collection(db, "task_requests"), (snapshot) => {
-            const tbody = document.getElementById("taskReqBody");
-            tbody.innerHTML = "";
-            snapshot.forEach((docSnap) => {
-                const req = docSnap.data();
-                tbody.innerHTML += `<tr>
-                    <td>
-                        <div class="user-info-cell">
-                            <img src="${req.userPhoto || 'https://via.placeholder.com/40'}" alt="User">
-                            <span>${req.userName || 'ইউজার'}</span>
-                        </div>
-                    </td>
-                    <td><b>${req.taskTitle}</b><br>${req.userText || ''}</td>
-                    <td><a href="${req.proofLink || '#'}" target="_blank">প্রুফ লিংক</a></td>
-                    <td><a href="${req.screenshotUrl}" target="_blank"><img src="${req.screenshotUrl}" class="preview-img"></a></td>
-                    <td>
-                        <div class="btn-container">
-                            <button class="action-btn approve" onclick="handleTaskReq('${docSnap.id}', '${req.userId}', ${req.reward}, 'approved')">কনফার্ম</button>
-                            <button class="action-btn reject" onclick="handleTaskReq('${docSnap.id}', '${req.userId}', 0, 'rejected')">রিজেক্ট</button>
-                        </div>
-                    </td>
-                </tr>`;
-            });
-        });
-
-        window.handleTaskReq = async (reqId, userId, reward, status) => {
-            try {
-                if(status === 'approved') {
-                    const userRef = doc(db, "users", userId);
-                    await updateDoc(userRef, { balance: increment(reward) });
-                    alert(`টাস্ক কনফার্ম করা হয়েছে এবং ইউজার অ্যাকাউন্টে ৳${reward} যোগ করা হয়েছে!`);
-                } else {
-                    alert("টাস্ক রিজেক্ট করা হয়েছে।");
+                const res = await fetch(`${FIREBASE_DB_URL}/posts.json`);
+                if (res.status === 401 || res.status === 403) {
+                    dbStatusBar.className = "db-status-bar db-warn";
+                    dbStatusBar.innerHTML = `<span>⚠️ Firebase Rules-এ .read ও .write true করুন!</span>`;
+                    return;
                 }
-                await deleteDoc(doc(db, "task_requests", reqId));
+                if (!res.ok) throw new Error("Network error");
+                const data = await res.json();
+
+                dbStatusBar.className = "db-status-bar db-online";
+                dbStatusBar.innerHTML = `<span>🟢 Firebase কানেক্টেড (ইউজার অ্যাপে লাইভ)</span>`;
+
+                if (!data) {
+                    postsData = [];
+                } else if (Array.isArray(data)) {
+                    postsData = data
+                        .filter(Boolean)
+                        .map((item, idx) => ({
+                            ...item,
+                            id: item.id || (idx + 1),
+                            category: String(item.category || "FREE").toUpperCase()
+                        }))
+                        .sort((a, b) => (b.id || 0) - (a.id || 0));
+                } else {
+                    postsData = Object.keys(data)
+                        .map(key => ({
+                            ...data[key],
+                            _fbKey: key,
+                            id: data[key].id || key,
+                            category: String(data[key].category || "FREE").toUpperCase()
+                        }))
+                        .sort((a, b) => String(b.id).localeCompare(String(a.id), undefined, { numeric: true }));
+                }
+
+                renderAdminManageList();
+                if (showMsg) showToast("ডাটা রিফ্রেশ হয়েছে!");
             } catch (err) {
-                console.error(err);
+                dbStatusBar.className = "db-status-bar db-warn";
+                dbStatusBar.innerHTML = `<span>⚠️ ইন্টারনেট সংযোগ চেক করুন!</span>`;
             }
-        };
+        }
 
-        // উইথড্র রিকোয়েস্ট রিয়েল-টাইম লোড
-        onSnapshot(collection(db, "withdraw_requests"), (snapshot) => {
-            const tbody = document.getElementById("withdrawReqBody");
-            tbody.innerHTML = "";
-            snapshot.forEach((docSnap) => {
-                const wReq = docSnap.data();
-                tbody.innerHTML += `<tr>
-                    <td>
-                        <div class="user-info-cell">
-                            <img src="${wReq.userPhoto || 'https://via.placeholder.com/40'}" alt="User">
-                            <span>${wReq.userName || 'ইউজার'}</span>
-                        </div>
-                    </td>
-                    <td>${wReq.methodName}</td>
-                    <td>৳${wReq.amount}</td>
-                    <td>${wReq.accountNumber}</td>
-                    <td>
-                        <div class="btn-container">
-                            <button class="action-btn approve" onclick="handleWithdraw('${docSnap.id}', 'approved')">এপ্রুভ</button>
-                            <button class="action-btn reject" onclick="handleWithdraw('${docSnap.id}', 'rejected')">রিজেক্ট</button>
-                        </div>
-                    </td>
-                </tr>`;
-            });
-        });
+        /* ================= ট্যাব পরিবর্তন ================= */
+        function switchAdminTab(tab) {
+            currentAdminTab = tab;
+            document.querySelectorAll(".admin-tab-btn").forEach(b => b.classList.remove("active"));
+            document.getElementById("tab-" + tab).classList.add("active");
 
-        window.handleWithdraw = async (reqId, status) => {
-            if(status === 'approved') {
-                alert("উইথড্র এপ্রুভ করা হয়েছে!");
+            const priceGroup = document.getElementById("price-group");
+            const priceInput = document.getElementById("post-price");
+            const ratingGroup = document.getElementById("rating-group");
+            const ratingInput = document.getElementById("post-rating");
+            const priceRatingRow = document.getElementById("price-rating-row");
+            const dlGroup = document.getElementById("download-group");
+            const dlInput = document.getElementById("post-dl");
+            const videoGroup = document.getElementById("video-group");
+            const videoInput = document.getElementById("post-video");
+            const labelName = document.getElementById("label-name");
+            const postName = document.getElementById("post-name");
+            const labelDesc = document.getElementById("label-desc");
+            const postDesc = document.getElementById("post-desc");
+
+            if (tab === "VIP") {
+                labelName.innerText = "VIP প্যানেলের নাম";
+                postName.placeholder = "যেমন: RS Viper VIP";
+                priceRatingRow.style.display = "grid";
+                priceRatingRow.style.gridTemplateColumns = "1fr 110px";
+                priceGroup.style.display = "block";
+                priceInput.required = true;
+                ratingGroup.style.display = "block";
+                if (!editingFbKey) ratingInput.value = "5.0";
+                dlGroup.style.display = "block";
+                dlInput.required = true;
+                videoGroup.style.display = "block";
+                labelDesc.innerText = "ডিসক্রিপশন / বিবরণ";
+                postDesc.placeholder = "প্যানেল সম্পর্কে বিস্তারিত লিখুন...";
+            } else if (tab === "FREE") {
+                labelName.innerText = "ফ্রি প্যানেলের নাম";
+                postName.placeholder = "যেমন: Ghost Boost Free";
+                priceRatingRow.style.display = "block";
+                priceGroup.style.display = "none";
+                priceInput.required = false;
+                priceInput.value = "";
+                ratingGroup.style.display = "block";
+                if (!editingFbKey) ratingInput.value = "4.9";
+                dlGroup.style.display = "block";
+                dlInput.required = true;
+                videoGroup.style.display = "block";
+                labelDesc.innerText = "ডিসক্রিপশন / বিবরণ";
+                postDesc.placeholder = "প্যানেল সম্পর্কে বিস্তারিত লিখুন...";
+            } else if (tab === "UPDATE") {
+                labelName.innerText = "কোন প্যানেলের আপডেট আসছে (শিরোনাম)";
+                postName.placeholder = "যেমন: Viper Pro V5 আপডেট আসছে";
+                priceRatingRow.style.display = "none";
+                priceInput.required = false;
+                priceInput.value = "";
+                dlGroup.style.display = "none";
+                dlInput.required = false;
+                dlInput.value = "";
+                videoGroup.style.display = "none";
+                videoInput.value = "";
+                labelDesc.innerText = "টিপস ও আপডেট ডিসক্রিপশন";
+                postDesc.placeholder = "কী কী আপডেট আসছে এবং জরুরি টিপস লিখুন...";
+            }
+        }
+
+        function previewImage() {
+            const url = document.getElementById("post-img").value.trim();
+            const box = document.getElementById("img-preview-box");
+            const img = document.getElementById("img-preview");
+            if (url.startsWith("http")) {
+                img.src = url;
+                box.style.display = "block";
+                img.onerror = () => { box.style.display = "none"; };
             } else {
-                alert("উইথড্র রিজেক্ট করা হয়েছে।");
+                box.style.display = "none";
             }
-            await deleteDoc(doc(db, "withdraw_requests", reqId));
-        };
+        }
+
+        /* ================= পোস্ট পাবলিশ / আপডেট ================= */
+        async function submitPost(e) {
+            e.preventDefault();
+            const submitBtn = document.getElementById("submit-btn");
+            submitBtn.disabled = true;
+            submitBtn.innerText = "⏳ Firebase-এ সেভ হচ্ছে...";
+
+            const postPayload = {
+                id: editingPostId || Date.now(),
+                category: currentAdminTab,
+                image: document.getElementById("post-img").value.trim(),
+                name: document.getElementById("post-name").value.trim(),
+                price: currentAdminTab === "VIP" ? document.getElementById("post-price").value.trim() : "",
+                desc: document.getElementById("post-desc").value.trim(),
+                downloadLink: currentAdminTab !== "UPDATE" ? document.getElementById("post-dl").value.trim() : "",
+                videoLink: currentAdminTab !== "UPDATE" ? document.getElementById("post-video").value.trim() : "",
+                rating: currentAdminTab === "UPDATE" ? "" : (document.getElementById("post-rating").value.trim() || (currentAdminTab === "VIP" ? "5.0" : "4.9"))
+            };
+
+            try {
+                if (editingFbKey) {
+                    // বিদ্যমান পোস্ট আপডেট
+                    const res = await fetch(`${FIREBASE_DB_URL}/posts/${editingFbKey}.json`, {
+                        method: "PATCH",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(postPayload)
+                    });
+                    if (!res.ok) throw new Error("Update failed");
+                    cancelEdit();
+                    showToast("পোস্ট আপডেট হয়েছে!");
+                } else {
+                    // নতুন পোস্ট পাবলিশ
+                    const res = await fetch(`${FIREBASE_DB_URL}/posts.json`, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(postPayload)
+                    });
+                    if (!res.ok) throw new Error("Save failed");
+                    document.getElementById("admin-post-form").reset();
+                    document.getElementById("img-preview-box").style.display = "none";
+                    switchAdminTab(currentAdminTab);
+                    showToast("পোস্ট ইউজার অ্যাপে চলে গেছে!");
+                }
+
+                await syncFromFirebase(false);
+            } catch (err) {
+                showToast("সেভ হয়নি! ইন্টারনেট বা Firebase Rules চেক করুন");
+            }
+
+            submitBtn.disabled = false;
+            submitBtn.innerText = editingFbKey ? "✓ পরিবর্তন সেভ করুন" : "🚀 পোস্ট পাবলিশ করুন";
+        }
+
+        /* ================= পোস্ট এডিট ================= */
+        function editPost(fbKey) {
+            const p = postsData.find(item => item._fbKey === fbKey);
+            if (!p) return;
+
+            editingFbKey = p._fbKey;
+            editingPostId = p.id;
+            switchAdminTab(p.category);
+
+            document.getElementById("post-img").value = p.image || "";
+            previewImage();
+            document.getElementById("post-name").value = p.name || "";
+            document.getElementById("post-desc").value = p.desc || "";
+            if (p.category === "VIP") {
+                document.getElementById("post-price").value = p.price || "";
+            }
+            if (p.category !== "UPDATE") {
+                document.getElementById("post-rating").value = p.rating || "4.9";
+                document.getElementById("post-dl").value = p.downloadLink || "";
+                document.getElementById("post-video").value = p.videoLink || "";
+            }
+
+            document.getElementById("edit-banner").style.display = "flex";
+            document.getElementById("submit-btn").innerText = "✓ পরিবর্তন সেভ করুন";
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function cancelEdit() {
+            editingFbKey = null;
+            editingPostId = null;
+            document.getElementById("edit-banner").style.display = "none";
+            document.getElementById("admin-post-form").reset();
+            document.getElementById("img-preview-box").style.display = "none";
+            document.getElementById("submit-btn").innerText = "🚀 পোস্ট পাবলিশ করুন";
+            switchAdminTab(currentAdminTab);
+        }
+
+        /* ================= পোস্ট ডিলিট ================= */
+        async function deletePost(fbKey, id) {
+            if (!confirm("আপনি কি নিশ্চিত এই পোস্টটি ডিলিট করতে চান?")) return;
+
+            try {
+                if (fbKey) {
+                    const res = await fetch(`${FIREBASE_DB_URL}/posts/${fbKey}.json`, {
+                        method: "DELETE"
+                    });
+                    if (!res.ok) throw new Error("Delete failed");
+                }
+                postsData = postsData.filter(p => String(p.id) !== String(id));
+                renderAdminManageList();
+                showToast("পোস্ট ডিলিট করা হয়েছে");
+            } catch (err) {
+                showToast("ডিলিট ব্যর্থ! Rules বা নেটওয়ার্ক চেক করুন");
+            }
+        }
+
+        /* ================= তালিকা ফিল্টার ও রেন্ডার ================= */
+        function filterManageList(cat, btn) {
+            manageFilter = cat;
+            document.querySelectorAll(".list-filter-btn").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            renderAdminManageList();
+        }
+
+        function renderAdminManageList() {
+            const listEl = document.getElementById("admin-manage-list");
+            const countEl = document.getElementById("admin-total-count");
+
+            const filtered = manageFilter === "all"
+                ? postsData
+                : postsData.filter(p => p.category === manageFilter);
+
+            countEl.innerText = `${filtered.length}টি`;
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = `<div style="text-align:center; font-size:12px; color:#94a3b8; background:#fff; border-radius:12px; padding:22px;">কোনো পোস্ট পাওয়া যায়নি</div>`;
+                return;
+            }
+
+            listEl.innerHTML = filtered.map(p => {
+                const safeFbKey = esc(p._fbKey || "");
+                const safeId = esc(String(p.id));
+                return `
+                    <div class="manage-item">
+                        <div class="manage-info">
+                            <img src="${esc(p.image)}" onerror="this.onerror=null;this.src=FALLBACK_IMG;" alt="">
+                            <div style="min-width:0;">
+                                <div class="manage-name">${esc(p.name)}</div>
+                                <div class="manage-cat">${p.category}${p.price ? ' • ' + esc(p.price) : ''}${p.videoLink ? ' • 🎬 ভিডিও' : ''}</div>
+                            </div>
+                        </div>
+                        <div class="manage-actions">
+                            ${p._fbKey ? `<button class="edit-btn" onclick="editPost('${safeFbKey}')">এডিট</button>` : ''}
+                            <button class="del-btn" onclick="deletePost('${safeFbKey}', '${safeId}')">ডিলিট</button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function addRipple(event) {
+            if (!event || !event.currentTarget) return;
+            const button = event.currentTarget;
+            const circle = document.createElement("span");
+            const diameter = Math.max(button.clientWidth, button.clientHeight);
+            const radius = diameter / 2;
+            const rect = button.getBoundingClientRect();
+
+            circle.style.width = circle.style.height = `${diameter}px`;
+            circle.style.left = `${(event.clientX - rect.left) - radius}px`;
+            circle.style.top = `${(event.clientY - rect.top) - radius}px`;
+            circle.classList.add("ripple");
+
+            const old = button.querySelector(".ripple");
+            if (old) old.remove();
+
+            button.appendChild(circle);
+            setTimeout(() => circle.remove(), 550);
+        }
+
+        let toastTimer;
+        function showToast(msg) {
+            toastEl.innerText = msg;
+            toastEl.classList.add("show");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2300);
+        }
+
+        // শুরুতে Firebase থেকে ডাটা আনা
+        syncFromFirebase(false);
     </script>
 </body>
 </html>
