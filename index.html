@@ -58,6 +58,11 @@
             100% { background-position: 0% 50%; }
         }
 
+        @keyframes slideUpFade {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
         /* ========== টপ বার ========== */
         .top-bar {
             position: sticky;
@@ -79,11 +84,7 @@
             justify-content: space-between;
         }
 
-        .brand-left {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
+        .brand-left { display: flex; align-items: center; gap: 8px; }
 
         .brand-logo {
             width: 27px;
@@ -128,7 +129,7 @@
         .container {
             max-width: 520px;
             margin: 0 auto;
-            padding: 12px 14px 40px;
+            padding: 12px 14px 45px;
         }
 
         /* ডাটাবেস স্ট্যাটাস বার */
@@ -142,23 +143,63 @@
             align-items: center;
             justify-content: space-between;
         }
-        .db-checking {
-            background: #eff6ff;
-            color: #1d4ed8;
-            border: 1px solid #bfdbfe;
-        }
-        .db-online {
-            background: #ecfdf5;
-            color: #065f46;
-            border: 1px solid #a7f3d0;
-        }
-        .db-warn {
-            background: #fef2f2;
-            color: #991b1b;
-            border: 1px solid #fecaca;
+        .db-checking { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+        .db-online { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+        .db-warn { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+
+        /* মেইন মোড সুইচার: পোস্ট ম্যানেজ বনাম অর্ডার রিকোয়েস্ট */
+        .main-mode-bar {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-bottom: 14px;
         }
 
-        /* ৩টি আলাদা পোস্ট ট্যাব */
+        .main-mode-btn {
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--border-light);
+            background: #ffffff;
+            color: #475569;
+            padding: 10px 8px;
+            border-radius: 12px;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+            transition: all 0.25s ease;
+        }
+
+        .main-mode-btn.active {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed, #ec4899);
+            background-size: 200% auto;
+            animation: gradShift 4s ease infinite;
+            color: #ffffff;
+            border-color: transparent;
+            box-shadow: 0 6px 16px rgba(79, 70, 229, 0.3);
+        }
+
+        .pending-count-pill {
+            background: #ef4444;
+            color: #fff;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 1px 6px;
+            border-radius: 12px;
+            display: none;
+        }
+        .main-mode-btn.active .pending-count-pill {
+            background: #ffffff;
+            color: #e11d48;
+        }
+
+        /* ========== পোস্ট সেকশন ========== */
+        #posts-section { animation: slideUpFade 0.25s ease; }
+
         .admin-tabs {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -187,7 +228,6 @@
             box-shadow: 0 3px 8px rgba(79, 70, 229, 0.14);
         }
 
-        /* পোস্ট ফর্ম কার্ড */
         .admin-card-wrap {
             padding: 1.5px;
             border-radius: 17px;
@@ -198,11 +238,7 @@
             box-shadow: 0 8px 24px rgba(79, 70, 229, 0.08);
         }
 
-        .admin-card {
-            background: #ffffff;
-            border-radius: 15.5px;
-            padding: 14px;
-        }
+        .admin-card { background: #ffffff; border-radius: 15.5px; padding: 14px; }
 
         .edit-banner {
             display: none;
@@ -228,13 +264,7 @@
         }
 
         .form-group { margin-bottom: 10px; }
-        .form-group label {
-            display: block;
-            font-size: 12px;
-            font-weight: 600;
-            color: #334155;
-            margin-bottom: 4px;
-        }
+        .form-group label { display: block; font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 4px; }
         .form-control {
             width: 100%;
             padding: 9px 11px;
@@ -250,12 +280,8 @@
             background: #fff;
             box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
         }
-        textarea.form-control {
-            resize: vertical;
-            min-height: 80px;
-        }
+        textarea.form-control { resize: vertical; min-height: 80px; }
 
-        /* ছবির লাইভ প্রিভিউ */
         .img-preview-box {
             display: none;
             margin-top: 7px;
@@ -266,19 +292,9 @@
             max-height: 140px;
             text-align: center;
         }
-        .img-preview-box img {
-            max-width: 100%;
-            max-height: 140px;
-            object-fit: contain;
-            display: block;
-            margin: 0 auto;
-        }
+        .img-preview-box img { max-width: 100%; max-height: 140px; object-fit: contain; display: block; margin: 0 auto; }
 
-        .form-row-2 {
-            display: grid;
-            grid-template-columns: 1fr 110px;
-            gap: 8px;
-        }
+        .form-row-2 { display: grid; grid-template-columns: 1fr 110px; gap: 8px; }
 
         .submit-post-btn {
             position: relative;
@@ -298,24 +314,11 @@
             box-shadow: 0 6px 18px rgba(79, 70, 229, 0.32);
             transition: transform 0.2s;
         }
-        .submit-post-btn:disabled {
-            opacity: 0.7;
-            cursor: not-allowed;
-        }
+        .submit-post-btn:disabled { opacity: 0.7; cursor: not-allowed; }
         .submit-post-btn:active { transform: scale(0.98); }
 
-        /* ========== পোস্টকৃত তালিকা ========== */
-        .section-head {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 10px;
-        }
-        .section-head h2 {
-            font-size: 14px;
-            font-weight: 700;
-            color: #1e293b;
-        }
+        .section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .section-head h2 { font-size: 14px; font-weight: 700; color: #1e293b; }
         .section-head span {
             font-size: 11px;
             font-weight: 600;
@@ -325,12 +328,7 @@
             border-radius: 12px;
         }
 
-        .list-filter-row {
-            display: flex;
-            gap: 6px;
-            margin-bottom: 10px;
-            overflow-x: auto;
-        }
+        .list-filter-row { display: flex; gap: 6px; margin-bottom: 10px; overflow-x: auto; }
         .list-filter-btn {
             border: 1px solid var(--border-light);
             background: #fff;
@@ -342,14 +340,9 @@
             cursor: pointer;
             white-space: nowrap;
         }
-        .list-filter-btn.active {
-            background: var(--primary);
-            color: #fff;
-            border-color: transparent;
-        }
+        .list-filter-btn.active { background: var(--primary); color: #fff; border-color: transparent; }
 
         .manage-list { display: flex; flex-direction: column; gap: 8px; }
-
         .manage-item {
             display: flex;
             align-items: center;
@@ -361,64 +354,122 @@
             gap: 10px;
             box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
         }
+        .manage-info { display: flex; align-items: center; gap: 10px; min-width: 0; }
+        .manage-info img { width: 44px; height: 44px; border-radius: 9px; object-fit: cover; flex-shrink: 0; background: #f1f5f9; }
+        .manage-name { font-size: 13px; font-weight: 700; color: var(--text-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .manage-cat { font-size: 10.5px; color: var(--text-gray); }
+        .manage-actions { display: flex; gap: 5px; flex-shrink: 0; }
+        .edit-btn { background: #eef2ff; color: var(--primary); border: none; font-size: 11px; font-weight: 600; padding: 5px 9px; border-radius: 7px; cursor: pointer; }
+        .del-btn { background: #fee2e2; color: #dc2626; border: none; font-size: 11px; font-weight: 600; padding: 5px 9px; border-radius: 7px; cursor: pointer; }
 
-        .manage-info {
+        /* ========== অর্ডার রিকোয়েস্ট সেকশন ========== */
+        #orders-section {
+            display: none;
+            animation: slideUpFade 0.25s ease;
+        }
+
+        .order-card-wrap {
+            padding: 1.5px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, rgba(226, 19, 110, 0.28), rgba(79, 70, 229, 0.28));
+            margin-bottom: 10px;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+        }
+
+        .order-card {
+            background: #ffffff;
+            border-radius: 13.5px;
+            padding: 12px 13px;
+        }
+
+        .order-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 9px;
+        }
+
+        .order-pkg-name { font-size: 14.5px; font-weight: 800; color: var(--text-dark); }
+        .order-pkg-price { font-size: 12.5px; font-weight: 700; color: #e2136e; }
+
+        .status-badge { font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 20px; flex-shrink: 0; }
+        .status-pending { background: #fef3c7; color: #b45309; border: 1px solid #fde68a; }
+        .status-success { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
+        .status-rejected { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+
+        .order-details-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 9px 10px;
+            margin-bottom: 10px;
+            font-size: 12px;
+            color: #334155;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .order-row {
             display: flex;
             align-items: center;
-            gap: 10px;
-            min-width: 0;
+            justify-content: space-between;
+            gap: 8px;
         }
 
-        .manage-info img {
-            width: 44px;
-            height: 44px;
-            border-radius: 9px;
-            object-fit: cover;
-            flex-shrink: 0;
-            background: #f1f5f9;
-        }
-
-        .manage-name {
-            font-size: 13px;
-            font-weight: 700;
-            color: var(--text-dark);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .manage-cat {
-            font-size: 10.5px;
-            color: var(--text-gray);
-        }
-
-        .manage-actions {
-            display: flex;
-            gap: 5px;
-            flex-shrink: 0;
-        }
-
-        .edit-btn {
-            background: #eef2ff;
-            color: var(--primary);
+        .mini-copy-btn {
             border: none;
-            font-size: 11px;
-            font-weight: 600;
-            padding: 5px 9px;
-            border-radius: 7px;
+            background: #e2e8f0;
+            color: #1e293b;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 5px;
             cursor: pointer;
+            flex-shrink: 0;
         }
 
-        .del-btn {
+        .order-action-row {
+            display: flex;
+            gap: 7px;
+        }
+
+        .btn-approve {
+            flex: 1;
+            border: none;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: #fff;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 8px;
+            border-radius: 9px;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(16, 185, 129, 0.25);
+        }
+        .btn-reject {
+            flex: 1;
+            border: none;
+            background: linear-gradient(135deg, #f59e0b, #dc2626);
+            color: #fff;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 8px;
+            border-radius: 9px;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(220, 38, 38, 0.22);
+        }
+        .btn-del-order {
+            border: none;
             background: #fee2e2;
             color: #dc2626;
-            border: none;
-            font-size: 11px;
-            font-weight: 600;
-            padding: 5px 9px;
-            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 8px 11px;
+            border-radius: 9px;
             cursor: pointer;
         }
+        .btn-approve:active, .btn-reject:active, .btn-del-order:active { transform: scale(0.95); }
 
         /* রিপল ও টোস্ট */
         .ripple {
@@ -429,9 +480,7 @@
             animation: rippleAnim 0.55s linear;
             pointer-events: none;
         }
-        @keyframes rippleAnim {
-            to { transform: scale(3.5); opacity: 0; }
-        }
+        @keyframes rippleAnim { to { transform: scale(3.5); opacity: 0; } }
 
         .toast {
             position: fixed;
@@ -451,17 +500,9 @@
             pointer-events: none;
             white-space: nowrap;
         }
-        .toast.show {
-            transform: translateX(-50%) translateY(0);
-            opacity: 1;
-        }
+        .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 
-        footer {
-            text-align: center;
-            margin-top: 26px;
-            font-size: 11px;
-            color: #94a3b8;
-        }
+        footer { text-align: center; margin-top: 26px; font-size: 11px; color: #94a3b8; }
     </style>
 </head>
 <body>
@@ -475,7 +516,7 @@
                 <div class="brand-logo">RS</div>
                 <span class="brand-name">RS Admin Panel</span>
             </div>
-            <button class="refresh-btn" onclick="syncFromFirebase(true)">🔄 রিফ্রেশ</button>
+            <button class="refresh-btn" onclick="syncAllFromFirebase(true)">🔄 রিফ্রেশ</button>
         </div>
     </header>
 
@@ -485,81 +526,107 @@
             <span>⏳ Firebase কানেক্ট হচ্ছে...</span>
         </div>
 
-        <!-- ৩টি আলাদা পোস্টের ট্যাব -->
-        <div class="admin-tabs">
-            <button class="admin-tab-btn active" id="tab-VIP" onclick="switchAdminTab('VIP')">VIP প্যানেল</button>
-            <button class="admin-tab-btn" id="tab-FREE" onclick="switchAdminTab('FREE')">ফ্রি প্যানেল</button>
-            <button class="admin-tab-btn" id="tab-UPDATE" onclick="switchAdminTab('UPDATE')">নতুন আপডেট</button>
+        <!-- মেইন মোড সুইচার -->
+        <div class="main-mode-bar">
+            <button class="main-mode-btn active" id="mode-posts" onclick="switchMainMode('posts', event)">
+                📝 পোস্ট ম্যানেজ
+            </button>
+            <button class="main-mode-btn" id="mode-orders" onclick="switchMainMode('orders', event)">
+                💳 অর্ডার রিকোয়েস্ট <span class="pending-count-pill" id="pending-badge">0</span>
+            </button>
         </div>
 
-        <!-- পোস্ট ফর্ম -->
-        <div class="admin-card-wrap">
-            <div class="admin-card">
-                <div class="edit-banner" id="edit-banner">
-                    <span>✏️ পোস্ট এডিট করা হচ্ছে</span>
-                    <button type="button" class="edit-cancel-btn" onclick="cancelEdit()">বাতিল</button>
-                </div>
-
-                <form id="admin-post-form" onsubmit="submitPost(event)">
-                    <div class="form-group">
-                        <label>ছবির লিংক (URL)</label>
-                        <input type="url" id="post-img" class="form-control" placeholder="https://..." oninput="previewImage()" required>
-                        <div class="img-preview-box" id="img-preview-box">
-                            <img id="img-preview" src="" alt="Preview">
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label id="label-name">VIP প্যানেলের নাম</label>
-                        <input type="text" id="post-name" class="form-control" placeholder="যেমন: RS Viper VIP" required>
-                    </div>
-
-                    <!-- প্রাইস ও রেটিং (প্রাইস শুধু VIP-তে) -->
-                    <div class="form-row-2" id="price-rating-row">
-                        <div class="form-group" id="price-group">
-                            <label>প্রাইস / দাম</label>
-                            <input type="text" id="post-price" class="form-control" placeholder="যেমন: ৳২৫০ বা $5" required>
-                        </div>
-                        <div class="form-group" id="rating-group">
-                            <label>রেটিং</label>
-                            <input type="text" id="post-rating" class="form-control" value="5.0" placeholder="5.0">
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label id="label-desc">ডিসক্রিপশন / বিবরণ</label>
-                        <textarea id="post-desc" class="form-control" placeholder="প্যানেল সম্পর্কে বিস্তারিত লিখুন..." required></textarea>
-                    </div>
-
-                    <div class="form-group" id="download-group">
-                        <label>ডাউনলোড লিংক</label>
-                        <input type="url" id="post-dl" class="form-control" placeholder="https://..." required>
-                    </div>
-
-                    <div class="form-group" id="video-group">
-                        <label>সেটআপ ভিডিও লিংক (ঐচ্ছিক)</label>
-                        <input type="url" id="post-video" class="form-control" placeholder="YouTube / Drive ভিডিও লিংক (যদি থাকে)...">
-                    </div>
-
-                    <button type="submit" id="submit-btn" class="submit-post-btn" onclick="addRipple(event)">🚀 পোস্ট পাবলিশ করুন</button>
-                </form>
+        <!-- ================= সেকশন ১: প্যানেল পোস্ট ও তালিকা ================= -->
+        <div id="posts-section">
+            <div class="admin-tabs">
+                <button class="admin-tab-btn active" id="tab-VIP" onclick="switchAdminTab('VIP')">VIP প্যানেল</button>
+                <button class="admin-tab-btn" id="tab-FREE" onclick="switchAdminTab('FREE')">ফ্রি প্যানেল</button>
+                <button class="admin-tab-btn" id="tab-UPDATE" onclick="switchAdminTab('UPDATE')">নতুন আপডেট</button>
             </div>
+
+            <div class="admin-card-wrap">
+                <div class="admin-card">
+                    <div class="edit-banner" id="edit-banner">
+                        <span>✏️ পোস্ট এডিট করা হচ্ছে</span>
+                        <button type="button" class="edit-cancel-btn" onclick="cancelEdit()">বাতিল</button>
+                    </div>
+
+                    <form id="admin-post-form" onsubmit="submitPost(event)">
+                        <div class="form-group">
+                            <label>ছবির লিংক (URL)</label>
+                            <input type="url" id="post-img" class="form-control" placeholder="https://..." oninput="previewImage()" required>
+                            <div class="img-preview-box" id="img-preview-box">
+                                <img id="img-preview" src="" alt="Preview">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label id="label-name">VIP প্যানেলের নাম</label>
+                            <input type="text" id="post-name" class="form-control" placeholder="যেমন: RS Viper VIP" required>
+                        </div>
+
+                        <div class="form-row-2" id="price-rating-row">
+                            <div class="form-group" id="price-group">
+                                <label>প্রাইস / দাম</label>
+                                <input type="text" id="post-price" class="form-control" placeholder="যেমন: ৳২৫০ বা $5" required>
+                            </div>
+                            <div class="form-group" id="rating-group">
+                                <label>রেটিং</label>
+                                <input type="text" id="post-rating" class="form-control" value="5.0" placeholder="5.0">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label id="label-desc">ডিসক্রিপশন / বিবরণ</label>
+                            <textarea id="post-desc" class="form-control" placeholder="প্যানেল সম্পর্কে বিস্তারিত লিখুন..." required></textarea>
+                        </div>
+
+                        <div class="form-group" id="download-group">
+                            <label id="label-dl">ডাউনলোড লিংক (ঐচ্ছিক)</label>
+                            <input type="url" id="post-dl" class="form-control" placeholder="https://...">
+                        </div>
+
+                        <div class="form-group" id="video-group">
+                            <label>সেটআপ ভিডিও লিংক (ঐচ্ছিক)</label>
+                            <input type="url" id="post-video" class="form-control" placeholder="YouTube / Drive ভিডিও লিংক (যদি থাকে)...">
+                        </div>
+
+                        <button type="submit" id="submit-btn" class="submit-post-btn" onclick="addRipple(event)">🚀 পোস্ট পাবলিশ করুন</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="section-head">
+                <h2>পোস্টকৃত তালিকা</h2>
+                <span id="admin-total-count">০টি</span>
+            </div>
+
+            <div class="list-filter-row">
+                <button class="list-filter-btn active" onclick="filterManageList('all', this)">সব</button>
+                <button class="list-filter-btn" onclick="filterManageList('VIP', this)">VIP</button>
+                <button class="list-filter-btn" onclick="filterManageList('FREE', this)">ফ্রি</button>
+                <button class="list-filter-btn" onclick="filterManageList('UPDATE', this)">আপডেট</button>
+            </div>
+
+            <div class="manage-list" id="admin-manage-list"></div>
         </div>
 
-        <!-- পোস্টকৃত তালিকা -->
-        <div class="section-head">
-            <h2>পোস্টকৃত তালিকা</h2>
-            <span id="admin-total-count">০টি</span>
-        </div>
+        <!-- ================= সেকশন ২: পেমেন্ট ও অর্ডার রিকোয়েস্ট ================= -->
+        <div id="orders-section">
+            <div class="section-head">
+                <h2>💳 পেমেন্ট রিকোয়েস্ট সমূহ</h2>
+                <span id="orders-total-count">০টি</span>
+            </div>
 
-        <div class="list-filter-row">
-            <button class="list-filter-btn active" onclick="filterManageList('all', this)">সব</button>
-            <button class="list-filter-btn" onclick="filterManageList('VIP', this)">VIP</button>
-            <button class="list-filter-btn" onclick="filterManageList('FREE', this)">ফ্রি</button>
-            <button class="list-filter-btn" onclick="filterManageList('UPDATE', this)">আপডেট</button>
-        </div>
+            <div class="list-filter-row">
+                <button class="list-filter-btn active" onclick="filterOrdersList('all', this)">সব</button>
+                <button class="list-filter-btn" onclick="filterOrdersList('Pending', this)">Pending</button>
+                <button class="list-filter-btn" onclick="filterOrdersList('Success', this)">Success</button>
+                <button class="list-filter-btn" onclick="filterOrdersList('Rejected', this)">Rejected</button>
+            </div>
 
-        <div class="manage-list" id="admin-manage-list"></div>
+            <div id="orders-manage-list"></div>
+        </div>
 
         <footer>
             RS Panel Store • Admin Controller
@@ -573,8 +640,10 @@
         const FIREBASE_DB_URL = "https://rs-panel-vip-default-rtdb.firebaseio.com";
 
         let postsData = [];
+        let ordersData = [];
         let currentAdminTab = "VIP";
         let manageFilter = "all";
+        let orderFilter = "all";
         let editingFbKey = null;
         let editingPostId = null;
 
@@ -593,55 +662,99 @@
                 .replace(/'/g, "&#039;");
         }
 
-        /* ================= Firebase থেকে সব পোস্ট লোড ================= */
-        async function syncFromFirebase(showMsg = false) {
+        /* ================= মেইন মোড পরিবর্তন (পোস্ট vs অর্ডার) ================= */
+        function switchMainMode(mode, event) {
+            if (event) addRipple(event);
+            document.querySelectorAll(".main-mode-btn").forEach(b => b.classList.remove("active"));
+            document.getElementById("mode-" + mode).classList.add("active");
+
+            if (mode === "posts") {
+                document.getElementById("orders-section").style.display = "none";
+                document.getElementById("posts-section").style.display = "block";
+            } else {
+                document.getElementById("posts-section").style.display = "none";
+                document.getElementById("orders-section").style.display = "block";
+                renderOrdersList();
+            }
+        }
+
+        /* ================= Firebase থেকে পোস্ট ও অর্ডার একসাথে লোড ================= */
+        async function syncAllFromFirebase(showMsg = false) {
             dbStatusBar.className = "db-status-bar db-checking";
             dbStatusBar.innerHTML = `<span>⏳ Firebase থেকে ডাটা লোড হচ্ছে...</span>`;
 
             try {
-                const res = await fetch(`${FIREBASE_DB_URL}/posts.json`);
-                if (res.status === 401 || res.status === 403) {
+                const [postsRes, ordersRes] = await Promise.all([
+                    fetch(`${FIREBASE_DB_URL}/posts.json`),
+                    fetch(`${FIREBASE_DB_URL}/orders.json`)
+                ]);
+
+                if (postsRes.status === 401 || postsRes.status === 403 || ordersRes.status === 401 || ordersRes.status === 403) {
                     dbStatusBar.className = "db-status-bar db-warn";
                     dbStatusBar.innerHTML = `<span>⚠️ Firebase Rules-এ .read ও .write true করুন!</span>`;
                     return;
                 }
-                if (!res.ok) throw new Error("Network error");
-                const data = await res.json();
+                if (!postsRes.ok || !ordersRes.ok) throw new Error("Network error");
+
+                const [pData, oData] = await Promise.all([postsRes.json(), ordersRes.json()]);
 
                 dbStatusBar.className = "db-status-bar db-online";
-                dbStatusBar.innerHTML = `<span>🟢 Firebase কানেক্টেড (ইউজার অ্যাপে লাইভ)</span>`;
+                dbStatusBar.innerHTML = `<span>🟢 Firebase কানেক্টেড (ইউজার অ্যাপের সাথে লাইভ)</span>`;
 
-                if (!data) {
+                // পোস্ট প্রসেস করা
+                if (!pData) {
                     postsData = [];
-                } else if (Array.isArray(data)) {
-                    postsData = data
-                        .filter(Boolean)
-                        .map((item, idx) => ({
-                            ...item,
-                            id: item.id || (idx + 1),
-                            category: String(item.category || "FREE").toUpperCase()
-                        }))
-                        .sort((a, b) => (b.id || 0) - (a.id || 0));
+                } else if (Array.isArray(pData)) {
+                    postsData = pData.filter(Boolean).map((item, idx) => ({
+                        ...item,
+                        id: item.id || (idx + 1),
+                        category: String(item.category || "FREE").toUpperCase()
+                    })).sort((a, b) => (b.id || 0) - (a.id || 0));
                 } else {
-                    postsData = Object.keys(data)
-                        .map(key => ({
-                            ...data[key],
-                            _fbKey: key,
-                            id: data[key].id || key,
-                            category: String(data[key].category || "FREE").toUpperCase()
-                        }))
-                        .sort((a, b) => String(b.id).localeCompare(String(a.id), undefined, { numeric: true }));
+                    postsData = Object.keys(pData).map(key => ({
+                        ...pData[key],
+                        _fbKey: key,
+                        id: pData[key].id || key,
+                        category: String(pData[key].category || "FREE").toUpperCase()
+                    })).sort((a, b) => String(b.id).localeCompare(String(a.id), undefined, { numeric: true }));
                 }
 
+                // অর্ডার রিকোয়েস্ট প্রসেস করা
+                if (!oData) {
+                    ordersData = [];
+                } else if (Array.isArray(oData)) {
+                    ordersData = oData.filter(Boolean).sort((a, b) => (b.id || 0) - (a.id || 0));
+                } else {
+                    ordersData = Object.keys(oData).map(key => ({
+                        ...oData[key],
+                        _fbKey: key,
+                        id: oData[key].id || key
+                    })).sort((a, b) => String(b.id).localeCompare(String(a.id), undefined, { numeric: true }));
+                }
+
+                updatePendingBadge();
                 renderAdminManageList();
-                if (showMsg) showToast("ডাটা রিফ্রেশ হয়েছে!");
+                renderOrdersList();
+
+                if (showMsg) showToast("সব ডাটা রিফ্রেশ হয়েছে!");
             } catch (err) {
                 dbStatusBar.className = "db-status-bar db-warn";
                 dbStatusBar.innerHTML = `<span>⚠️ ইন্টারনেট সংযোগ চেক করুন!</span>`;
             }
         }
 
-        /* ================= ট্যাব পরিবর্তন ================= */
+        function updatePendingBadge() {
+            const pendingCount = ordersData.filter(o => String(o.status || "Pending").toLowerCase() === "pending").length;
+            const badge = document.getElementById("pending-badge");
+            if (pendingCount > 0) {
+                badge.innerText = pendingCount;
+                badge.style.display = "inline-block";
+            } else {
+                badge.style.display = "none";
+            }
+        }
+
+        /* ================= পোস্ট ফর্ম ও ট্যাব লজিক ================= */
         function switchAdminTab(tab) {
             currentAdminTab = tab;
             document.querySelectorAll(".admin-tab-btn").forEach(b => b.classList.remove("active"));
@@ -654,6 +767,7 @@
             const priceRatingRow = document.getElementById("price-rating-row");
             const dlGroup = document.getElementById("download-group");
             const dlInput = document.getElementById("post-dl");
+            const labelDl = document.getElementById("label-dl");
             const videoGroup = document.getElementById("video-group");
             const videoInput = document.getElementById("post-video");
             const labelName = document.getElementById("label-name");
@@ -671,7 +785,8 @@
                 ratingGroup.style.display = "block";
                 if (!editingFbKey) ratingInput.value = "5.0";
                 dlGroup.style.display = "block";
-                dlInput.required = true;
+                labelDl.innerText = "ডাউনলোড লিংক (ঐচ্ছিক - VIP-তে কিনুন বাটন দেখাবে)";
+                dlInput.required = false;
                 videoGroup.style.display = "block";
                 labelDesc.innerText = "ডিসক্রিপশন / বিবরণ";
                 postDesc.placeholder = "প্যানেল সম্পর্কে বিস্তারিত লিখুন...";
@@ -685,6 +800,7 @@
                 ratingGroup.style.display = "block";
                 if (!editingFbKey) ratingInput.value = "4.9";
                 dlGroup.style.display = "block";
+                labelDl.innerText = "ডাউনলোড লিংক";
                 dlInput.required = true;
                 videoGroup.style.display = "block";
                 labelDesc.innerText = "ডিসক্রিপশন / বিবরণ";
@@ -718,7 +834,6 @@
             }
         }
 
-        /* ================= পোস্ট পাবলিশ / আপডেট ================= */
         async function submitPost(e) {
             e.preventDefault();
             const submitBtn = document.getElementById("submit-btn");
@@ -739,7 +854,6 @@
 
             try {
                 if (editingFbKey) {
-                    // বিদ্যমান পোস্ট আপডেট
                     const res = await fetch(`${FIREBASE_DB_URL}/posts/${editingFbKey}.json`, {
                         method: "PATCH",
                         headers: { "Content-Type": "application/json" },
@@ -749,7 +863,6 @@
                     cancelEdit();
                     showToast("পোস্ট আপডেট হয়েছে!");
                 } else {
-                    // নতুন পোস্ট পাবলিশ
                     const res = await fetch(`${FIREBASE_DB_URL}/posts.json`, {
                         method: "POST",
                         headers: { "Content-Type": "application/json" },
@@ -762,7 +875,7 @@
                     showToast("পোস্ট ইউজার অ্যাপে চলে গেছে!");
                 }
 
-                await syncFromFirebase(false);
+                await syncAllFromFirebase(false);
             } catch (err) {
                 showToast("সেভ হয়নি! ইন্টারনেট বা Firebase Rules চেক করুন");
             }
@@ -771,7 +884,6 @@
             submitBtn.innerText = editingFbKey ? "✓ পরিবর্তন সেভ করুন" : "🚀 পোস্ট পাবলিশ করুন";
         }
 
-        /* ================= পোস্ট এডিট ================= */
         function editPost(fbKey) {
             const p = postsData.find(item => item._fbKey === fbKey);
             if (!p) return;
@@ -808,15 +920,12 @@
             switchAdminTab(currentAdminTab);
         }
 
-        /* ================= পোস্ট ডিলিট ================= */
         async function deletePost(fbKey, id) {
             if (!confirm("আপনি কি নিশ্চিত এই পোস্টটি ডিলিট করতে চান?")) return;
 
             try {
                 if (fbKey) {
-                    const res = await fetch(`${FIREBASE_DB_URL}/posts/${fbKey}.json`, {
-                        method: "DELETE"
-                    });
+                    const res = await fetch(`${FIREBASE_DB_URL}/posts/${fbKey}.json`, { method: "DELETE" });
                     if (!res.ok) throw new Error("Delete failed");
                 }
                 postsData = postsData.filter(p => String(p.id) !== String(id));
@@ -827,10 +936,9 @@
             }
         }
 
-        /* ================= তালিকা ফিল্টার ও রেন্ডার ================= */
         function filterManageList(cat, btn) {
             manageFilter = cat;
-            document.querySelectorAll(".list-filter-btn").forEach(b => b.classList.remove("active"));
+            document.querySelectorAll("#posts-section .list-filter-btn").forEach(b => b.classList.remove("active"));
             btn.classList.add("active");
             renderAdminManageList();
         }
@@ -871,6 +979,128 @@
             }).join("");
         }
 
+        /* ================= পেমেন্ট রিকোয়েস্ট / অর্ডার ম্যানেজমেন্ট ================= */
+        function filterOrdersList(status, btn) {
+            orderFilter = status;
+            document.querySelectorAll("#orders-section .list-filter-btn").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            renderOrdersList();
+        }
+
+        function renderOrdersList() {
+            const listEl = document.getElementById("orders-manage-list");
+            const countEl = document.getElementById("orders-total-count");
+
+            const filtered = orderFilter === "all"
+                ? ordersData
+                : ordersData.filter(o => String(o.status || "Pending").toLowerCase() === orderFilter.toLowerCase());
+
+            countEl.innerText = `${filtered.length}টি`;
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = `<div style="text-align:center; font-size:12px; color:#94a3b8; background:#fff; border-radius:12px; padding:26px;">কোনো পেমেন্ট রিকোয়েস্ট নেই</div>`;
+                return;
+            }
+
+            listEl.innerHTML = filtered.map(ord => {
+                const st = String(ord.status || "Pending").toLowerCase();
+                let statusClass = "status-pending";
+                let statusText = "⏳ Pending";
+
+                if (st === "success" || st === "approved") {
+                    statusClass = "status-success";
+                    statusText = "✅ Success";
+                } else if (st === "rejected" || st === "cancelled") {
+                    statusClass = "status-rejected";
+                    statusText = "❌ Rejected";
+                }
+
+                const safeFbKey = esc(ord._fbKey || "");
+                const safeId = esc(String(ord.id));
+
+                return `
+                    <div class="order-card-wrap">
+                        <div class="order-card">
+                            <div class="order-top">
+                                <div>
+                                    <div class="order-pkg-name">📦 ${esc(ord.packageName)}</div>
+                                    <div class="order-pkg-price">দাম: ${esc(ord.packagePrice)} • bKash</div>
+                                </div>
+                                <span class="status-badge ${statusClass}">${statusText}</span>
+                            </div>
+
+                            <div class="order-details-box">
+                                <div class="order-row">
+                                    <span>🆔 TrxID: <strong>${esc(ord.trxId)}</strong></span>
+                                    <button type="button" class="mini-copy-btn" onclick="copyText('${esc(ord.trxId)}', 'TrxID কপি হয়েছে')">কপি</button>
+                                </div>
+                                <div class="order-row">
+                                    <span>📱 যোগাযোগ: <strong>${esc(ord.contact)}</strong></span>
+                                    <button type="button" class="mini-copy-btn" onclick="copyText('${esc(ord.contact)}', 'যোগাযোগ কপি হয়েছে')">কপি</button>
+                                </div>
+                                <div>🕒 সময়: ${esc(ord.time || '')}</div>
+                            </div>
+
+                            <div class="order-action-row">
+                                ${st !== 'success' ? `<button class="btn-approve" onclick="updateOrderStatus('${safeFbKey}', '${safeId}', 'Success')">✅ Success করুন</button>` : ''}
+                                ${st !== 'rejected' ? `<button class="btn-reject" onclick="updateOrderStatus('${safeFbKey}', '${safeId}', 'Rejected')">❌ Reject করুন</button>` : ''}
+                                <button class="btn-del-order" onclick="deleteOrder('${safeFbKey}', '${safeId}')">🗑</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        async function updateOrderStatus(fbKey, id, newStatus) {
+            if (!fbKey) {
+                showToast("অর্ডার Key পাওয়া যায়নি");
+                return;
+            }
+
+            try {
+                const res = await fetch(`${FIREBASE_DB_URL}/orders/${fbKey}.json`, {
+                    method: "PATCH",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ status: newStatus })
+                });
+                if (!res.ok) throw new Error("Status update failed");
+
+                const target = ordersData.find(o => String(o.id) === String(id));
+                if (target) target.status = newStatus;
+
+                updatePendingBadge();
+                renderOrdersList();
+                showToast(newStatus === "Success" ? "✅ অর্ডার Success করা হয়েছে!" : "❌ অর্ডার Reject করা হয়েছে!");
+            } catch (err) {
+                showToast("আপডেট ব্যর্থ! ইন্টারনেট চেক করুন");
+            }
+        }
+
+        async function deleteOrder(fbKey, id) {
+            if (!confirm("আপনি কি নিশ্চিত এই অর্ডারটি তালিকা থেকে ডিলিট করতে চান?")) return;
+
+            try {
+                if (fbKey) {
+                    const res = await fetch(`${FIREBASE_DB_URL}/orders/${fbKey}.json`, { method: "DELETE" });
+                    if (!res.ok) throw new Error("Delete failed");
+                }
+                ordersData = ordersData.filter(o => String(o.id) !== String(id));
+                updatePendingBadge();
+                renderOrdersList();
+                showToast("অর্ডার ডিলিট করা হয়েছে");
+            } catch (err) {
+                showToast("ডিলিট ব্যর্থ! নেটওয়ার্ক চেক করুন");
+            }
+        }
+
+        function copyText(text, msg) {
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(text).catch(() => {});
+            }
+            showToast(msg || "কপি হয়েছে!");
+        }
+
         function addRipple(event) {
             if (!event || !event.currentTarget) return;
             const button = event.currentTarget;
@@ -899,8 +1129,9 @@
             toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2300);
         }
 
-        // শুরুতে Firebase থেকে ডাটা আনা
-        syncFromFirebase(false);
+        // শুরুতে VIP ট্যাবের নিয়ম সেট করা ও Firebase থেকে সব ডাটা আনা
+        switchAdminTab("VIP");
+        syncAllFromFirebase(false);
     </script>
 </body>
 </html>
